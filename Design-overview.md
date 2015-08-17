@@ -28,4 +28,12 @@ A subscription is the representation of a consumer in NHooked. Subscriptions are
 * A set of quality attributes that control the way messages are handled. For example, guaranteeing delivery
 * A sink; the target for the processing of a message that matches this subscription. A typical web hook sink will be an HTTP endpoint 
 
+### IMessage
+An instance of an IMessage is retrieved by the message source attached to an MPI; it is typically published by a producer of web hook events to NHooked, for subsequent distribution.
+
+Key properties are:
+* A topic name; often used in subscription matching
+* A channel monicker; used to directly target a web hook consumer
+* A body; the content of the message that will be published to the web hook consumer
+
 ## Example abstractions context
