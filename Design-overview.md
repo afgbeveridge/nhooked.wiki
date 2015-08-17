@@ -10,6 +10,7 @@ Covered in greater detail in _core abstractions_ (next), the operation of NHooke
 * It starts a message processor instance (MPI)
 * The MPI's connected message source is interrogated to see if messages exist to be sent to consumers
 * If so, a subscription (c.f. a web hook consumer) is located that matches the current message
+* Subscriptions and topics are held in 'stores', whose implementation is configured via a simple engine interface
 * A message handler is found that can process the current subscription; either one that is already running, or needs to be started
 * The message is given to the located message handler
 * MPI Processing continues
@@ -37,3 +38,9 @@ Key properties are:
 * A body; the content of the message that will be published to the web hook consumer
 
 ## Example abstractions context
+Some possible scenarios.
+
+### Single topic, channel monickers target consumers
+Suppose you have a system that has _n_ clients. You really don't care about topics that much, the only real topic is 'Change', indicating that something has changed and a specific client needs to be informed of it. Each client has a unique name that you can use as the message channel monicker, and is the same monicker you set in each subscription created for a client. You send Json messages to the NHooked engine, via some http interface (NHooked has a simple default one).
+
+In which case, you should examine the NHooked examples! The EF and InMemory examples cover exactly this scenario, and include treatment of lossy and lossless scenarios.
