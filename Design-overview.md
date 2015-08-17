@@ -16,4 +16,16 @@ Covered in greater detail in _core abstractions_ (next), the operation of NHooke
 * If the engine is asked to stop, the current MPI is asked to dehydrate
 
 ## Core abstractions
-I've (re)used a few ideas that find use in other arenas. NHooked is interface driven, so everything (within reason) is pluggable.
+I've (re)used a few ideas that find use in other arenas. NHooked is interface driven, so everything (within reason) is pluggable. NHooked in particular uses some pub/sub terms, but in reality its operation is tailorable within that to be either broadcast or PTP.
+
+### ITopic
+Represents some subject of interest. This could be rather general ('Some change happened') or highly specific.
+
+### ISubscription
+A subscription is the representation of a consumer in NHooked. Subscriptions are associated with:
+* A topic 
+* A monicker; this is a means to directly target a subscription. If an inbound message has a channel monicker set, and subscription matching uses monickers, then this allows a message to be directly target to a subscription.
+* A set of quality attributes that control the way messages are handled. For example, guaranteeing delivery
+* A sink; the target for the processing of a message that matches this subscription. A typical web hook sink will be an HTTP endpoint 
+
+## Example abstractions context
