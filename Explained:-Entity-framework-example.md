@@ -70,3 +70,19 @@ A policy implementation that is used to decide on handing of message delivery fa
 `factory.Register<IAuditService, DatabaseAuditService>();`
 
 To support auditing of processed or failed messages, and EF implementation of the IAudit service exists.
+
+## Adding test subscriptions
+There is a method `AddTestSubscriptions` that creates a few persistent subscriptions if they do not already exist. This is mostly straightforward, but one of the subscriptions is a little more complex, as below:
+
+`var quality = QualityAttributes.Default;`
+`quality.SinkQuality = new SinkQualityAttributes { RequestTimeout = 5000 };`
+`quality.GuaranteeDelivery = true;`
+`quality.MaxRetry = 3;`
+`quality.BackOffPeriod = 10000;`
+`subs = new Subscription {`
+    `Topic = t,`
+    `ChannelMonicker = "ReliableRemoteClient",`
+    `UniqueId = Guid.NewGuid().ToString(),`
+    `Sink = new HttpMessageSink { Target = new Uri("http://localhost:/9998/HookedIn") },`
+    `QualityConstraints = quality,`
+`};`
