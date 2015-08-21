@@ -12,3 +12,14 @@ Creates maps for all EF to interface (and back again) actions.
 The IComponentFactory interface is a thin wrapper on some for of DI/IOC container. In the EF example, we use a Castle Windsor implementation:
 
 `IComponentFactory factory = new CastleWindsorBackedComponentFactory();`
+
+## Instantiate an egine
+The basic IEngine implementation handles spin up and spin down behaviour, perhaps one might say orchestrating message processing behaviour at a high level. It requires that it be informed of certain interface implementations required for it to operate, which are then registered with an instance of IComponent factory (which it is constructed with).
+
+`ExecutingEngine = new Engine(factory)`
+                         `.AddFailureHandler<InMemoryFailureHandler>()`
+                         `.LogProvider<NLogLogger>()`
+                         `.MessageHandler<InMemoryMessageHandler>()`
+                         `.MessageMatcher<ChannelMonickerMessageMatcher>()`
+                         `.MessageSource<HttpMessageSource>()`
+                         `.SubscriptionStore<PersistentSubscriptionStore>();`
