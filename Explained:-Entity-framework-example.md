@@ -5,3 +5,10 @@ There is a simple entity framework (EF) example included in the examples project
 Almost the first line:
 
 `MappingInitializer.Execute();`
+
+Creates maps for all EF to interface (and back again) actions.
+
+## Create a component factory
+The IComponentFactory interface is a thin wrapper on some for of DI/IOC container. In the EF example, we use a Castle Windsor implementation:
+
+`IComponentFactory factory = new CastleWindsorBackedComponentFactory();`
