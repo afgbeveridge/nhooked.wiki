@@ -18,17 +18,17 @@ The basic IEngine implementation handles spin up and spin down behaviour, perhap
 
 `ExecutingEngine = `
 
-`new Engine(factory)`
+  `new Engine(factory)`
 
-`.AddFailureHandler<InMemoryFailureHandler>()`
+   `.AddFailureHandler<InMemoryFailureHandler>()`
 
-`.LogProvider<NLogLogger>()`
+   `.LogProvider<NLogLogger>()`
 
-`.MessageHandler<InMemoryMessageHandler>()`
+   `.MessageHandler<InMemoryMessageHandler>()`
 
-`.MessageMatcher<ChannelMonickerMessageMatcher>()`
+   `.MessageMatcher<ChannelMonickerMessageMatcher>()`
 
-`.MessageSource<HttpMessageSource>()`
+   `.MessageSource<HttpMessageSource>()`
 
-`.SubscriptionStore<PersistentSubscriptionStore>();`
+   `.SubscriptionStore<PersistentSubscriptionStore>();`
 
