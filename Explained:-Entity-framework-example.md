@@ -49,9 +49,24 @@ To facilitate engine dehydration and hydration, each engine instance must have a
 These are also required services for engine operation, but to avoid cluttering the IEngine interface, these have been left separate:
 
 `factory.Register<IHydrationService, DatabaseHydrationService>();`
+
 An EF implementation used to dehydrate and hydrate the engine
 `factory.Register<IContentParser, JsonContentParser>();`
+
+Used by the HttpMessageSource to parse inbound content into IMessage instances; in this case, we will be expecting Json
+
 `factory.Register<IConfigurationSource, DictionaryConfigurationSource>(BuildConfiguration());`
+
+A simple dictionary instance used to share configuration across the entire implementation.
+
 `factory.Register<ITopicStore, PersistentTopicStore>();`
+
+An EF topic store.
+
 `factory.Register<IWorkPolicy, BasicWorkPolicy>();`
+
+A policy implementation that is used to decide on handing of message delivery failures, retry attempt limits and so on.
+
 `factory.Register<IAuditService, DatabaseAuditService>();`
+
+To support auditing of processed or failed messages, and EF implementation of the IAudit service exists.
