@@ -3,4 +3,5 @@ There is a simple entity framework (EF) example included in the examples project
 
 ## AutoMapper initialization
 Almost the first line:
+
 `MappingInitializer.Execute();`
