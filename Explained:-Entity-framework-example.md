@@ -32,3 +32,10 @@ The basic IEngine implementation handles spin up and spin down behaviour, perhap
 
    `.SubscriptionStore<PersistentSubscriptionStore>();`
 
+A simple fluent interface is used for registration. The key interface implementations registered are:
+* IFailureHandler - more than one can be registered, which form a chain of command used to handle undeliverable messages
+* ILogger - a log provider, in this case a default one based on NLog
+* IMessageHandler - a message handing implementation
+* IMessageMatcher - used by message handling to match an inbound message to a subscription
+* IMessageSource - the message source that the message processor uses to accept new (inbound) messages
+* ISubsriptionStore - a store of subscriptions (in this case, an EF one)  
