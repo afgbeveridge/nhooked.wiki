@@ -13,7 +13,7 @@ The IComponentFactory interface is a thin wrapper on some for of DI/IOC containe
 
 `IComponentFactory factory = new CastleWindsorBackedComponentFactory();`
 
-## Instantiate an egine
+## Instantiate a basic engine
 The basic IEngine implementation handles spin up and spin down behaviour, perhaps one might say orchestrating message processing behaviour at a high level. It requires that it be informed of certain interface implementations required for it to operate, which are then registered with an instance of IComponent factory (which it is constructed with).
 
 `ExecutingEngine = `
@@ -38,4 +38,20 @@ A simple fluent interface is used for registration. The key interface implementa
 * IMessageHandler - a message handing implementation
 * IMessageMatcher - used by message handling to match an inbound message to a subscription
 * IMessageSource - the message source that the message processor uses to accept new (inbound) messages
-* ISubsriptionStore - a store of subscriptions (in this case, an EF one)  
+* ISubscriptionStore - a store of subscriptions (in this case, an EF one)  
+
+## Identify the engine
+To facilitate engine dehydration and hydration, each engine instance must have a unique (and nominally invariant) identifier. The next line creates a test one:
+
+`ExecutingEngine.UniqueId = "2";`
+
+## Add some ancillary service registrations
+These are also required services for engine operation, but to avoid cluttering the IEngine interface, these have been left separate:
+
+`factory.Register<IHydrationService, DatabaseHydrationService>();`
+An EF implementation used to dehydrate and hydrate the engine
+`factory.Register<IContentParser, JsonContentParser>();`
+`factory.Register<IConfigurationSource, DictionaryConfigurationSource>(BuildConfiguration());`
+`factory.Register<ITopicStore, PersistentTopicStore>();`
+`factory.Register<IWorkPolicy, BasicWorkPolicy>();`
+`factory.Register<IAuditService, DatabaseAuditService>();`
