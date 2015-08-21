@@ -72,7 +72,9 @@ A policy implementation that is used to decide on handing of message delivery fa
 To support auditing of processed or failed messages, and EF implementation of the IAudit service exists.
 
 ## Adding test subscriptions
-There is a method `AddTestSubscriptions` that creates a few persistent subscriptions if they do not already exist. This is mostly straightforward, but one of the subscriptions is a little more complex, as below:
+There is a method `AddTestSubscriptions` that creates a few persistent subscriptions if they do not already exist. I'd normally expect subscriptions to be created via another means, such as a sign up or configuration web site made available to potential consumers.
+
+This is mostly straightforward, but one of the subscriptions is a little more complex, as below:
 
 `var quality = QualityAttributes.Default;`
 
@@ -86,15 +88,15 @@ There is a method `AddTestSubscriptions` that creates a few persistent subscript
 
 `subs = new Subscription {`
 
-    `Topic = t,`
+  `Topic = t,`
 
-    `ChannelMonicker = "ReliableRemoteClient",`
+  `ChannelMonicker = "ReliableRemoteClient",`
 
-    `UniqueId = Guid.NewGuid().ToString(),`
+  `UniqueId = Guid.NewGuid().ToString(),`
 
-    `Sink = new HttpMessageSink { Target = new Uri("http://localhost:/9998/HookedIn") },`
+  `Sink = new HttpMessageSink { Target = new Uri("http://localhost:/9998/HookedIn") },`
 
-    `QualityConstraints = quality,`
+  `QualityConstraints = quality,`
 
 `};`
 
