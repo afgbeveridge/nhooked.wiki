@@ -11,34 +11,12 @@ Creates maps for all EF to interface (and back again) actions.
 ## Create a component factory
 The IComponentFactory interface is a thin wrapper on some for of DI/IOC container. In the EF example, we use a Castle Windsor implementation:
 
-`IComponentFactory factory = new CastleWindsorBackedComponentFactory();`
+`Factory = new CastleWindsorBackedComponentFactory();`
 
 ## Instantiate a basic engine
-The basic IEngine implementation handles spin up and spin down behaviour, perhaps one might say orchestrating message processing behaviour at a high level. It requires that it be informed of certain interface implementations required for it to operate, which are then registered with an instance of IComponent factory (which it is constructed with).
+The basic IEngine implementation handles spin up and spin down behaviour, perhaps one might say orchestrating message processing behaviour at a high level.
 
-`ExecutingEngine = `
-
-  `new Engine(factory)`
-
-   `.AddFailureHandler<InMemoryFailureHandler>()`
-
-   `.LogProvider<NLogLogger>()`
-
-   `.MessageHandler<InMemoryMessageHandler>()`
-
-   `.MessageMatcher<ChannelMonickerMessageMatcher>()`
-
-   `.MessageSource<HttpMessageSource>()`
-
-   `.SubscriptionStore<PersistentSubscriptionStore>();`
-
-A simple fluent interface is used for registration. The key interface implementations registered are:
-* IFailureHandler - more than one can be registered, which form a chain of command used to handle undeliverable messages
-* ILogger - a log provider, in this case a default one based on NLog
-* IMessageHandler - a message handing implementation
-* IMessageMatcher - used by message handling to match an inbound message to a subscription
-* IMessageSource - the message source that the message processor uses to accept new (inbound) messages
-* ISubscriptionStore - a store of subscriptions (in this case, an EF one)  
+`ExecutingEngine = Factory.Instantiate<IEngine>();`
 
 ## Identify the engine
 To facilitate engine dehydration and hydration, each engine instance must have a unique (and nominally invariant) identifier. The next line creates a test one:
@@ -48,26 +26,26 @@ To facilitate engine dehydration and hydration, each engine instance must have a
 ## Add some ancillary service registrations
 These are also required services for engine operation, but to avoid cluttering the IEngine interface, these have been left separate:
 
-`factory.Register<IHydrationService, DatabaseHydrationService>();`
+`Factory.Register<IHydrationService, DatabaseHydrationService>();`
 
 An EF implementation used to dehydrate and hydrate the engine
-`factory.Register<IContentParser, JsonContentParser>();`
+`Factory.Register<IContentParser, JsonContentParser>();`
 
 Used by the HttpMessageSource to parse inbound content into IMessage instances; in this case, we will be expecting Json
 
-`factory.Register<IConfigurationSource, DictionaryConfigurationSource>(BuildConfiguration());`
+`Factory.Register<IConfigurationSource, DictionaryConfigurationSource>(BuildConfiguration());`
 
 A simple dictionary instance used to share configuration across the entire implementation.
 
-`factory.Register<ITopicStore, PersistentTopicStore>();`
+`Factory.Register<ITopicStore, PersistentTopicStore>();`
 
 An EF topic store.
 
-`factory.Register<IWorkPolicy, BasicWorkPolicy>();`
+`Factory.Register<IWorkPolicy, BasicWorkPolicy>();`
 
 A policy implementation that is used to decide on handing of message delivery failures, retry attempt limits and so on.
 
-`factory.Register<IAuditService, DatabaseAuditService>();`
+`Factory.Register<IAuditService, DatabaseAuditService>();`
 
 To support auditing of processed or failed messages, and EF implementation of the IAudit service exists.
 
