@@ -8,7 +8,7 @@ To run this script, you will need to have an accessible version of SQL Server ru
 
 If you have a restricted powershell policy in place, the easiest way to execute the script is to:
 * Open a CMD window as the administrator
-* cd to <base directory>\nhooked\src\Hooked
+* cd to nhooked\src\Hooked
 * Type powershell <ENTER>
 * Then:
 * type simulator.ps1 | PowerShell.exe -noprofile -
