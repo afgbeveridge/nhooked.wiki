@@ -9,3 +9,10 @@ There are a great number of 'how to's', blogs and the like which describe how to
 can serve as a web hook provider i.e the source of the events that web hook consumers await.
 
 nhooked tries to provide such a framework, making it as pluggable as possible and provding some base implementations.
+
+# System requirements
+Minimum:
+* .NET 4.5
+* Visual Studio 2013
+
+To execute the entity framework examples, an accessible instance of SQL server 2008/2012.
